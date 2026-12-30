@@ -17,3 +17,5 @@ Thumbs.db
 
 # Note: keep frontend/dist out of git since Render builds it fresh
 frontend/dist/
+frontend/dist.zip
+.firebase/
