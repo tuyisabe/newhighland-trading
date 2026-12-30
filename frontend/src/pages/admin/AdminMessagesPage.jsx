@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Grid, Paper, Typography, Stack, Chip, Box, TextField, Button, Divider, Tabs, Tab,
 } from '@mui/material';
@@ -7,6 +7,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { ADMIN_NAV } from './AdminDashboard';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatDateTime } from '../../utils/constants';
 
 export default function AdminMessagesPage() {
@@ -16,15 +17,17 @@ export default function AdminMessagesPage() {
   const [messages, setMessages] = useState([]);
   const [settings, setSettings] = useState({ delivery_fee: '2000', admin_whatsapp: '+250788826615' });
 
-  const load = () => {
+  const load = useCallback(() => {
     api.get('/admin/whatsapp-logs').then((r) => setLogs(r.data.logs || [])).catch(() => {});
     api.get('/admin/messages').then((r) => setMessages(r.data.messages || [])).catch(() => {});
     api.get('/admin/settings').then((r) => setSettings((prev) => ({ ...prev, ...(r.data.settings || {}) }))).catch(() => {});
-  };
+  }, []);
 
   useEffect(() => {
     load();
-  }, []);
+  }, [load]);
+
+  useLiveUpdates(['orders', 'messages', 'settings'], load);
 
   const handleSaveSettings = async () => {
     try {

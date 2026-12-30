@@ -10,6 +10,7 @@ import { ADMIN_NAV } from './AdminDashboard';
 import { OrderStatusChip } from '../../components/StatusChip';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { ALL_STATUS_OPTIONS, formatRWF, formatDate } from '../../utils/constants';
 
 export default function AdminOrdersPage() {
@@ -28,6 +29,8 @@ export default function AdminOrdersPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useLiveUpdates(['orders'], load);
 
   useEffect(() => {
     api.get('/admin/users', { params: { role: 'AGENT' } })

@@ -13,6 +13,7 @@ import { OrderStatusChip } from '../../components/StatusChip';
 import OrderTimeline from '../../components/OrderTimeline';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDateTime } from '../../utils/constants';
 
 export default function CustomerOrderDetailPage() {
@@ -36,6 +37,8 @@ export default function CustomerOrderDetailPage() {
   useEffect(() => {
     loadOrder();
   }, [loadOrder]);
+
+  useLiveUpdates(['orders'], loadOrder);
 
   const handleConfirmPrice = async () => {
     setBusy(true);

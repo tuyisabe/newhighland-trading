@@ -7,6 +7,7 @@ import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined
 import { useNavigate } from 'react-router-dom';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { useLiveUpdates } from '../hooks/useLiveUpdates';
 import { formatDateTime } from '../utils/constants';
 
 export default function NotificationBell({ light = false }) {
@@ -29,9 +30,9 @@ export default function NotificationBell({ light = false }) {
 
   useEffect(() => {
     fetchNotifications();
-    const timer = setInterval(fetchNotifications, 20000);
-    return () => clearInterval(timer);
   }, [fetchNotifications]);
+
+  useLiveUpdates(['notifications', 'orders'], fetchNotifications);
 
   if (!user) return null;
 

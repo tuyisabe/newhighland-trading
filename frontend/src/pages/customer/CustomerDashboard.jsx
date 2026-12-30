@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Grid, Paper, Typography, Stack, Button, Box, Avatar, Table, TableHead,
   TableRow, TableCell, TableBody, TableContainer, Alert,
@@ -16,6 +16,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { OrderStatusChip } from '../../components/StatusChip';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../api/client';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDate } from '../../utils/constants';
 
 export const CUSTOMER_NAV = [
@@ -30,7 +31,7 @@ export default function CustomerDashboard() {
   const [orders, setOrders] = useState([]);
   const [lists, setLists] = useState([]);
 
-  useEffect(() => {
+  const loadData = useCallback(() => {
     Promise.all([api.get('/orders/my'), api.get('/shopping-lists')])
       .then(([oRes, lRes]) => {
         setOrders(oRes.data.orders || []);
@@ -38,6 +39,12 @@ export default function CustomerDashboard() {
       })
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    loadData();
+  }, [loadData]);
+
+  useLiveUpdates(['orders', 'lists'], loadData);
 
   const activeOrders = orders.filter((o) => !['DELIVERED', 'CANCELLED'].includes(o.status));
   const deliveredOrders = orders.filter((o) => o.status === 'DELIVERED');

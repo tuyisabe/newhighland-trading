@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Paper, Table, TableHead, TableRow, TableCell, TableBody, TableContainer,
   Button, Stack, Chip, Dialog, DialogTitle, DialogContent, DialogActions,
@@ -13,6 +13,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { ADMIN_NAV } from './AdminDashboard';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, UNITS } from '../../utils/constants';
 
 const EMPTY_FORM = {
@@ -38,14 +39,16 @@ export default function AdminProductsPage() {
   const [imageFile, setImageFile] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  const loadData = () => {
+  const loadData = useCallback(() => {
     api.get('/products', { params: { includeInactive: 'true' } }).then((r) => setProducts(r.data.products || [])).catch(() => {});
     api.get('/products/categories').then((r) => setCategories(r.data.categories || [])).catch(() => {});
-  };
+  }, []);
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [loadData]);
+
+  useLiveUpdates(['products'], loadData);
 
   const openAdd = () => {
     setForm({ ...EMPTY_FORM, category_id: categories[0]?.id || '' });

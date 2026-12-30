@@ -13,6 +13,7 @@ import { OrderStatusChip } from '../../components/StatusChip';
 import OrderTimeline from '../../components/OrderTimeline';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { ALL_STATUS_OPTIONS, formatRWF, formatDateTime } from '../../utils/constants';
 
 export default function AdminOrderReviewPage() {
@@ -49,6 +50,8 @@ export default function AdminOrderReviewPage() {
       .then((r) => setAgents((r.data.users || []).filter((u) => u.is_active)))
       .catch(() => {});
   }, [loadOrder]);
+
+  useLiveUpdates(['orders'], loadOrder);
 
   const handleAssign = async () => {
     if (!selectedAgent) return;

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Box, Container, Typography, Button, Grid, Stack, Card, CardContent,
   Avatar, Paper, Chip, Skeleton,
@@ -22,6 +22,7 @@ import { Link } from 'react-router-dom';
 import api from '../api/client';
 import ProductCard from '../components/ProductCard';
 import { useLanguage } from '../context/LanguageContext';
+import { useLiveUpdates } from '../hooks/useLiveUpdates';
 
 const WHY_ITEMS = [
   { icon: <VerifiedOutlinedIcon />, titleKey: 'why_1_t', descKey: 'why_1_d' },
@@ -51,7 +52,7 @@ export default function HomePage() {
   const [featured, setFeatured] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const loadHome = useCallback(() => {
     Promise.all([api.get('/products/categories'), api.get('/products/featured')])
       .then(([catRes, featRes]) => {
         setCategories(catRes.data.categories || []);
@@ -60,6 +61,12 @@ export default function HomePage() {
       .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    loadHome();
+  }, [loadHome]);
+
+  useLiveUpdates(['products'], loadHome);
 
   return (
     <Box>

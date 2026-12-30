@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Box, Container, Grid, Typography, Button, Chip, Stack, TextField, MenuItem,
   Paper, Divider, Skeleton, Breadcrumbs, Link as MuiLink, Alert,
@@ -15,6 +15,7 @@ import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import ProductCard from '../components/ProductCard';
+import { useLiveUpdates } from '../hooks/useLiveUpdates';
 import { formatRWF, UNITS } from '../utils/constants';
 
 export default function ProductDetailPage() {
@@ -31,19 +32,27 @@ export default function ProductDetailPage() {
   const [unit, setUnit] = useState('kg');
   const [notes, setNotes] = useState('');
 
-  useEffect(() => {
-    setLoading(true);
+  const loadProduct = useCallback((resetFields = false) => {
+    if (resetFields) setLoading(true);
     api.get(`/products/${idOrSlug}`)
       .then((res) => {
         setProduct(res.data.product);
         setRelated(res.data.related || []);
-        setUnit(res.data.product?.unit || 'kg');
-        setQuantity(1);
-        setNotes('');
+        if (resetFields) {
+          setUnit(res.data.product?.unit || 'kg');
+          setQuantity(1);
+          setNotes('');
+        }
       })
       .catch(() => setProduct(null))
       .finally(() => setLoading(false));
   }, [idOrSlug]);
+
+  useEffect(() => {
+    loadProduct(true);
+  }, [loadProduct]);
+
+  useLiveUpdates(['products'], () => loadProduct(false));
 
   if (loading) {
     return (

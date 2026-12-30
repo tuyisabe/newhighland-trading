@@ -14,6 +14,7 @@ import OrderTimeline from '../../components/OrderTimeline';
 import api from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { AGENT_STATUS_OPTIONS, UNITS, formatRWF, formatDateTime } from '../../utils/constants';
 
 export default function AgentOrderWorkPage() {
@@ -53,6 +54,8 @@ export default function AgentOrderWorkPage() {
   useEffect(() => {
     loadOrder();
   }, [loadOrder]);
+
+  useLiveUpdates(['orders'], loadOrder);
 
   const handleAccept = async () => {
     try {

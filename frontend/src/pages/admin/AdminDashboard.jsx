@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Grid, Paper, Typography, Stack, Avatar, Box, Button, Table, TableHead,
   TableRow, TableCell, TableBody, TableContainer, List, ListItem, ListItemText,
@@ -22,6 +22,7 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
 import { OrderStatusChip } from '../../components/StatusChip';
 import api from '../../api/client';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDateTime } from '../../utils/constants';
 
 export const ADMIN_NAV = [
@@ -37,9 +38,15 @@ const PIE_COLORS = ['#1B4332', '#40916C', '#E76F51', '#F48C06', '#2D6A4F', '#52B
 export default function AdminDashboard() {
   const [data, setData] = useState(null);
 
-  useEffect(() => {
+  const loadDashboard = useCallback(() => {
     api.get('/admin/dashboard').then((r) => setData(r.data)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  useLiveUpdates(['orders', 'products', 'users'], loadDashboard);
 
   const s = data?.stats || {};
 

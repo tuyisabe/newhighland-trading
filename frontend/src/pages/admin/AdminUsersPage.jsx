@@ -9,6 +9,7 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { ADMIN_NAV } from './AdminDashboard';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatDate } from '../../utils/constants';
 
 export default function AdminUsersPage() {
@@ -26,6 +27,8 @@ export default function AdminUsersPage() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useLiveUpdates(['users', 'orders'], load);
 
   const handleToggleActive = async (u) => {
     try {

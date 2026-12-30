@@ -27,30 +27,24 @@ export default function DashboardLayout({ title, subtitle, roleLabel, navItems =
 
   const drawerContent = (
     <Box sx={{ display: 'flex', flexDirection: 'column', height: '100%', bgcolor: '#0F2A1F', color: '#FFFFFF' }}>
-      <Box component={Link} to="/" sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 1.25, textDecoration: 'none' }}>
+      <Box component={Link} to="/" sx={{ p: 2, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 0.75, textDecoration: 'none' }}>
         <Box
           component="img"
           src="/images/logo.png"
           alt="New Highland Service and Trading Ltd"
           sx={{
-            height: 44,
+            height: 48,
             width: 'auto',
             objectFit: 'contain',
             bgcolor: '#FFFFFF',
             borderRadius: 1.5,
-            px: 1,
-            py: 0.4,
-            flexShrink: 0,
+            px: 1.2,
+            py: 0.45,
           }}
         />
-        <Box>
-          <Typography variant="caption" fontWeight={800} color="#FFFFFF" lineHeight={1.15} display="block">
-            NEW HIGHLAND
-          </Typography>
-          <Typography variant="caption" sx={{ color: '#95D5B2', fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.08em' }}>
-            {roleLabel}
-          </Typography>
-        </Box>
+        <Typography variant="caption" sx={{ color: '#95D5B2', fontWeight: 700, fontSize: '0.62rem', letterSpacing: '0.08em' }}>
+          {roleLabel}
+        </Typography>
       </Box>
 
       <Divider sx={{ borderColor: 'rgba(255,255,255,0.1)', mx: 2 }} />

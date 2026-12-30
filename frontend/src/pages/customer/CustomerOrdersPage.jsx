@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Paper, Table, TableHead, TableRow, TableCell, TableBody, TableContainer,
   Button, Typography, Stack, Chip,
@@ -8,15 +8,22 @@ import DashboardLayout from '../../components/DashboardLayout';
 import { CUSTOMER_NAV } from './CustomerDashboard';
 import { OrderStatusChip } from '../../components/StatusChip';
 import api from '../../api/client';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDate } from '../../utils/constants';
 
 export default function CustomerOrdersPage() {
   const [orders, setOrders] = useState([]);
   const [filter, setFilter] = useState('ALL');
 
-  useEffect(() => {
+  const loadOrders = useCallback(() => {
     api.get('/orders/my').then((r) => setOrders(r.data.orders || [])).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    loadOrders();
+  }, [loadOrders]);
+
+  useLiveUpdates(['orders'], loadOrders);
 
   const filtered = orders.filter((o) => {
     if (filter === 'ACTIVE') return !['DELIVERED', 'CANCELLED'].includes(o.status);

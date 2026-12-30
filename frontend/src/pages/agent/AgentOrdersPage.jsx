@@ -9,6 +9,7 @@ import { AGENT_NAV } from './AgentDashboard';
 import { OrderStatusChip } from '../../components/StatusChip';
 import api from '../../api/client';
 import { useToast } from '../../context/ToastContext';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDate } from '../../utils/constants';
 
 export default function AgentOrdersPage() {
@@ -25,6 +26,8 @@ export default function AgentOrdersPage() {
   useEffect(() => {
     loadOrders();
   }, [loadOrders]);
+
+  useLiveUpdates(['orders'], loadOrders);
 
   const handleAccept = async (orderId) => {
     try {

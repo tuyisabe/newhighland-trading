@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import {
   Grid, Paper, Typography, Stack, Avatar, Box, Button, Table, TableHead,
   TableRow, TableCell, TableBody, TableContainer, List, ListItem, ListItemText, Divider, Alert,
@@ -14,6 +14,7 @@ import { Link } from 'react-router-dom';
 import DashboardLayout from '../../components/DashboardLayout';
 import { OrderStatusChip } from '../../components/StatusChip';
 import api from '../../api/client';
+import { useLiveUpdates } from '../../hooks/useLiveUpdates';
 import { formatRWF, formatDateTime } from '../../utils/constants';
 
 export const AGENT_NAV = [
@@ -24,9 +25,15 @@ export const AGENT_NAV = [
 export default function AgentDashboard() {
   const [data, setData] = useState(null);
 
-  useEffect(() => {
+  const loadDashboard = useCallback(() => {
     api.get('/agent/dashboard').then((r) => setData(r.data)).catch(() => {});
   }, []);
+
+  useEffect(() => {
+    loadDashboard();
+  }, [loadDashboard]);
+
+  useLiveUpdates(['orders'], loadDashboard);
 
   const s = data?.stats || {};
 

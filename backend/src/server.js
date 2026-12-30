@@ -8,6 +8,7 @@ const env = require('./config/env');
 const { initializeDatabase } = require('./config/initDb');
 const db = require('./config/db');
 const { uploadsDir } = require('./middleware/upload');
+const { addClient, liveBroadcastMiddleware } = require('./services/liveEvents');
 
 const authRoutes = require('./routes/auth');
 const productRoutes = require('./routes/products');
@@ -31,6 +32,7 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
+app.use(liveBroadcastMiddleware);
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -40,6 +42,8 @@ const authLimiter = rateLimit({
 });
 
 app.use('/uploads', express.static(uploadsDir));
+
+app.get('/api/events', addClient);
 
 app.get('/api/health', (req, res) => {
   res.json({

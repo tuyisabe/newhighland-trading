@@ -16,31 +16,23 @@ export default function Footer() {
       <Container maxWidth="xl">
         <Grid container spacing={5}>
           <Grid item xs={12} md={4}>
-            <Stack direction="row" alignItems="center" spacing={1.5} mb={2}>
+            <Box mb={2}>
               <Box
                 component="img"
                 src="/images/logo.png"
                 alt="New Highland Service and Trading Ltd"
                 sx={{
-                  height: 58,
+                  height: 64,
                   width: 'auto',
                   objectFit: 'contain',
                   bgcolor: '#FFFFFF',
                   borderRadius: 1.5,
-                  px: 1.25,
-                  py: 0.6,
-                  flexShrink: 0,
+                  px: 1.5,
+                  py: 0.7,
+                  display: 'block',
                 }}
               />
-              <Box>
-                <Typography variant="subtitle1" fontWeight={800} color="#FFFFFF" lineHeight={1.2} sx={{ letterSpacing: '0.03em' }}>
-                  NEW HIGHLAND SERVICE AND TRADING LTD
-                </Typography>
-                <Typography variant="caption" sx={{ color: '#95D5B2', fontWeight: 600 }}>
-                  Fresh • Quality • Reliable Supply
-                </Typography>
-              </Box>
-            </Stack>
+            </Box>
             <Typography variant="body2" sx={{ color: '#C5DDD0', mb: 2.5, maxWidth: 360, lineHeight: 1.7 }}>
               Your trusted partner in fresh food and agricultural products in Kigali, Rwanda — serving hotels, restaurants, schools, businesses, and households.
             </Typography>

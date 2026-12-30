@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import {
   Box, Container, Typography, Grid, TextField, InputAdornment, MenuItem,
   Chip, Stack, Slider, Paper, Skeleton, Button,
@@ -10,6 +10,7 @@ import api from '../api/client';
 import ProductCard from '../components/ProductCard';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useLiveUpdates } from '../hooks/useLiveUpdates';
 import { formatRWF } from '../utils/constants';
 
 export default function ShopPage() {
@@ -33,15 +34,14 @@ export default function ShopPage() {
     setCategory(paramCat);
   }, [searchParams]);
 
-  useEffect(() => {
+  const loadCategories = useCallback(() => {
     api.get('/products/categories')
       .then((res) => setCategories(res.data.categories || []))
       .catch(() => {});
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
+  const loadProducts = useCallback((showLoader = false) => {
+    if (showLoader) setLoading(true);
     const params = {
       category,
       search: search.trim() || undefined,
@@ -50,15 +50,23 @@ export default function ShopPage() {
       sort,
     };
     api.get('/products', { params })
-      .then((res) => {
-        if (active) setProducts(res.data.products || []);
-      })
+      .then((res) => setProducts(res.data.products || []))
       .catch(() => {})
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
+      .finally(() => setLoading(false));
   }, [category, search, priceRange, sort]);
+
+  useEffect(() => {
+    loadCategories();
+  }, [loadCategories]);
+
+  useEffect(() => {
+    loadProducts(true);
+  }, [loadProducts]);
+
+  useLiveUpdates(['products'], () => {
+    loadCategories();
+    loadProducts(false);
+  });
 
   const selectCategory = (slug) => {
     setCategory(slug);

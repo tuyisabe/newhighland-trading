@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  AppBar, Toolbar, Container, Box, Button, IconButton, Badge, Stack,
+  AppBar, Toolbar, Container, Box, Typography, Button, IconButton, Badge, Stack,
 } from '@mui/material';
 import ShoppingCartOutlinedIcon from '@mui/icons-material/ShoppingCartOutlined';
 import { Link, useLocation } from 'react-router-dom';
@@ -65,7 +65,7 @@ export default function Navbar() {
               src="/images/logo.png"
               alt="New Highland Service and Trading Ltd"
               sx={{
-                height: { xs: 46, sm: 54 },
+                height: { xs: 44, sm: 54 },
                 width: 'auto',
                 objectFit: 'contain',
                 display: 'block',
