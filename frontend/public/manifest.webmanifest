@@ -1,0 +1,16 @@
+{
+  "name": "Newhighland Service & Trading",
+  "short_name": "Newhighland",
+  "description": "Fresh fruits, vegetables, and quality meat delivered to your door.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1B4332",
+  "icons": [
+    {
+      "src": "/images/logo.jpg",
+      "sizes": "320x216",
+      "type": "image/jpeg"
+    }
+  ]
+}

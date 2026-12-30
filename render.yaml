@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: newhighland-trading
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_CLIENT
+        value: auto
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEFAULT_DELIVERY_FEE
+        value: "2000"
+      - key: CURRENCY
+        value: RWF
+      - key: ADMIN_WHATSAPP_NUMBER
+        value: "+250788826615"
+      - key: GOOGLE_CLIENT_ID
+        sync: false
